@@ -299,7 +299,7 @@
                      description="Whether to recompute subgrid-scale orography statistics for the GSL drag directly on the native MPAS mesh (case 7 only)"
                      possible_values="true or false"/>
 
-                <nml_option name="config_gwd_cell_scaling"      type="real"          default_value="1.0"      in_defaults="false"
+                <nml_option name="config_gwd_cell_scaling"      type="real"          default_value="2.0"      in_defaults="false"
                      units="-"
                      description="Scaling factor for the effective grid cell diameter used in computation of GWD static fields"
                      possible_values="Positive real values"/>
