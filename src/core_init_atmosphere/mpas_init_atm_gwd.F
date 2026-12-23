@@ -290,10 +290,10 @@ module mpas_init_atm_gwd
          ! in a General Circulation Model. J. Climate, 9, 2698-2717.
          hc = 1116.2_RKIND - 0.878_RKIND * var2d(iCell)
 
-         ol1(iCell) = get_ol1(box, nx, ny)
-         ol2(iCell) = get_ol2(box, nx, ny)
-         ol3(iCell) = get_ol3(box, nx, ny)
-         ol4(iCell) = get_ol4(box, nx, ny)
+         ol1(iCell) = get_ol1(box, box_mean, nx, ny)
+         ol2(iCell) = get_ol2(box, box_mean, nx, ny)
+         ol3(iCell) = get_ol3(box, box_mean, nx, ny)
+         ol4(iCell) = get_ol4(box, box_mean, nx, ny)
 
          hlanduse(iCell) = get_dom_landmask(box_landuse, nx, ny)  ! get dominant land mask in cell
 
@@ -1126,11 +1126,12 @@ module mpas_init_atm_gwd
    !> \details 
    !
    !-----------------------------------------------------------------------
-   real (kind=RKIND) function get_ol1(box, nx, ny)
+   real (kind=RKIND) function get_ol1(box, box_mean, nx, ny)
 
       implicit none
 
       real (kind=RKIND), dimension(:,:), pointer, intent(in) :: box   ! Subset of topography covering a grid cell
+      real (kind=RKIND), intent(in) :: box_mean
       integer, intent(in) :: nx, ny
 
       integer :: i, j
@@ -1142,7 +1143,7 @@ module mpas_init_atm_gwd
 
       do j=ny/4,3*ny/4
          do i=1,nx
-            if (box(i,j) > hc) nw = nw + 1
+            if (box(i,j) > box_mean) nw = nw + 1
             nt = nt + 1
          end do
       end do
@@ -1162,11 +1163,12 @@ module mpas_init_atm_gwd
    !> \details 
    !
    !-----------------------------------------------------------------------
-   real (kind=RKIND) function get_ol2(box, nx, ny)
+   real (kind=RKIND) function get_ol2(box, box_mean, nx, ny)
 
       implicit none
 
       real (kind=RKIND), dimension(:,:), pointer, intent(in) :: box   ! Subset of topography covering a grid cell
+      real (kind=RKIND), intent(in) :: box_mean
       integer, intent(in) :: nx, ny
 
       integer :: i, j
@@ -1178,7 +1180,7 @@ module mpas_init_atm_gwd
 
       do j=1,ny
          do i=nx/4,3*nx/4
-            if (box(i,j) > hc) nw = nw + 1
+            if (box(i,j) > box_mean) nw = nw + 1
             nt = nt + 1
          end do
       end do
@@ -1198,11 +1200,12 @@ module mpas_init_atm_gwd
    !> \details 
    !
    !-----------------------------------------------------------------------
-   real (kind=RKIND) function get_ol3(box, nx, ny)
+   real (kind=RKIND) function get_ol3(box, box_mean, nx, ny)
 
       implicit none
 
       real (kind=RKIND), dimension(:,:), pointer, intent(in) :: box   ! Subset of topography covering a grid cell
+      real (kind=RKIND), intent(in) :: box_mean
       integer, intent(in) :: nx, ny
 
       integer :: i, j
@@ -1214,13 +1217,13 @@ module mpas_init_atm_gwd
 
       do j=1,ny/2
          do i=1,nx/2
-            if (box(i,j) > hc) nw = nw + 1
+            if (box(i,j) > box_mean) nw = nw + 1
             nt = nt + 1
          end do
       end do
       do j=ny/2+1,ny
          do i=nx/2+1,nx
-            if (box(i,j) > hc) nw = nw + 1
+            if (box(i,j) > box_mean) nw = nw + 1
             nt = nt + 1
          end do
       end do
@@ -1240,11 +1243,12 @@ module mpas_init_atm_gwd
    !> \details 
    !
    !-----------------------------------------------------------------------
-   real (kind=RKIND) function get_ol4(box, nx, ny)
+   real (kind=RKIND) function get_ol4(box, box_mean, nx, ny)
 
       implicit none
 
       real (kind=RKIND), dimension(:,:), pointer, intent(in) :: box   ! Subset of topography covering a grid cell
+      real (kind=RKIND), intent(in) :: box_mean
       integer, intent(in) :: nx, ny
 
       integer :: i, j
@@ -1256,13 +1260,13 @@ module mpas_init_atm_gwd
 
       do j=ny/2+1,ny
          do i=1,nx/2
-            if (box(i,j) > hc) nw = nw + 1
+            if (box(i,j) > box_mean) nw = nw + 1
             nt = nt + 1
          end do
       end do
       do j=1,ny/2
          do i=nx/2+1,nx
-            if (box(i,j) > hc) nw = nw + 1
+            if (box(i,j) > box_mean) nw = nw + 1
             nt = nt + 1
          end do
       end do
