@@ -945,9 +945,16 @@ module mpas_init_atm_gwd
       nu = 0
       nd = 0
       do j=1,ny
-         do i=1,nx/2
-            if (box(i,j) > box_mean) nu = nu + 1
-         end do
+         if (mod(nx,2) == 0) then
+            do i=1,nx/2
+               if (box(i,j) > box_mean) nu = nu + 1
+            end do
+         else
+            do i=1,nx/2 + 1
+               if (box(i,j) > box_mean) nu = nu + 1
+            end do
+         end if
+
          do i=nx/2+1,nx
             if (box(i,j) > box_mean) nd = nd + 1
          end do
@@ -987,11 +994,19 @@ module mpas_init_atm_gwd
 
       nu = 0
       nd = 0
-      do j=1,ny/2
-         do i=1,nx
-            if (box(i,j) > box_mean) nu = nu + 1
+      if (mod(ny,2) == 0) then
+         do j=1,ny/2
+            do i=1,nx
+               if (box(i,j) > box_mean) nu = nu + 1
+            end do
          end do
-      end do
+      else
+         do j=1,ny/2+1
+            do i=1,nx
+               if (box(i,j) > box_mean) nu = nu + 1
+            end do
+         end do
+      end if
       do j=ny/2+1,ny
          do i=1,nx
             if (box(i,j) > box_mean) nd = nd + 1
@@ -1036,9 +1051,10 @@ module mpas_init_atm_gwd
       ratio = real(ny,RKIND)/real(nx,RKIND)
       do j=1,ny
          do i=1,nx
-            if (nint(real(i,RKIND) * ratio) < (ny - j)) then
+            if (nint(real(i,RKIND) * ratio) <= (ny - j + 1)) then
                if (box(i,j) > box_mean) nu = nu + 1
-            else
+            end if
+            if (nint(real(i,RKIND) * ratio) >= (ny - j + 1)) then
                if (box(i,j) > box_mean) nd = nd + 1
             end if
          end do
@@ -1082,9 +1098,10 @@ module mpas_init_atm_gwd
       ratio = real(ny,RKIND)/real(nx,RKIND)
       do j=1,ny
          do i=1,nx
-            if (nint(real(i,RKIND) * ratio) < j) then
+            if (nint(real(i,RKIND) * ratio) <= j) then
                if (box(i,j) > box_mean) nu = nu + 1
-            else
+            end if
+            if (nint(real(i,RKIND) * ratio) >= j) then
                if (box(i,j) > box_mean) nd = nd + 1
             end if
          end do
