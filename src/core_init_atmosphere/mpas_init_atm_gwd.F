@@ -210,7 +210,7 @@ module mpas_init_atm_gwd
       call mpas_pool_get_array(mesh, 'oa2', oa2)
       call mpas_pool_get_array(mesh, 'oa3', oa3)
       call mpas_pool_get_array(mesh, 'oa4', oa4)
-      ! call mpas_pool_get_array(mesh, 'elvmax', elvmax)
+      call mpas_pool_get_array(mesh, 'elvmax', elvmax)
       ! call mpas_pool_get_array(mesh, 'theta', htheta)
       ! call mpas_pool_get_array(mesh, 'gamma', hgamma)
       ! call mpas_pool_get_array(mesh, 'sigma', hsigma)
@@ -297,7 +297,7 @@ module mpas_init_atm_gwd
 
          hlanduse(iCell) = get_dom_landmask(box_landuse, nx, ny)  ! get dominant land mask in cell
 
-         ! elvmax(iCell) = get_elvmax(box, nx, ny)
+         elvmax(iCell) = get_elvmax(box, nx, ny)
          ! htheta(iCell) = get_htheta(box, dxm, nx, ny)
          ! hgamma(iCell) = get_hgamma(box, dxm, nx, ny)
          ! hsigma(iCell) = get_hsigma(box, dxm, nx, ny)
